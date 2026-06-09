@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoAgro Verde — Sustentabilidade no Campo</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="cabecalho">
+    <div class="cabecalho-interno">
+      <a href="#inicio" class="logo">🌿 <span>Eco<strong>Agro</strong> Verde</span></a>
+      <nav class="menu">
+        <a href="#inicio"   class="menu-link ativo">Início</a>
+        <a href="#sobre"    class="menu-link">Sobre</a>
+        <a href="#quiz"     class="menu-link">Diagnóstico</a>
+        <a href="#dicas"    class="menu-link">Dicas</a>
+        <a href="#galeria"  class="menu-link">Galeria</a>
+        <a href="#autores"  class="menu-link">Autores</a>
+      </nav>
+      <button class="btn-hamburger" id="btn-hamburger" aria-label="Abrir menu">☰</button>
+      <button class="btn-darkmode" id="btn-darkmode" aria-label="Alternar modo escuro" title="Dark Mode">🌙</button>
+    </div>
+    <nav class="menu-mobile" id="menu-mobile">
+      <a href="#inicio"  class="menu-mobile-link">🏠 Início</a>
+      <a href="#sobre"   class="menu-mobile-link">📖 Sobre</a>
+      <a href="#quiz"    class="menu-mobile-link">🌱 Diagnóstico</a>
+      <a href="#dicas"   class="menu-mobile-link">💡 Dicas</a>
+      <a href="#galeria" class="menu-mobile-link">📸 Galeria</a>
+      <a href="#autores" class="menu-mobile-link">👤 Autores</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-conteudo">
+      <span class="badge">🏆 Concurso Agrinho 2026 — Ensino Médio</span>
+      <h1>Energia e Resíduos:<br><span class="destaque">O Agro que Cuida</span></h1>
+      <p class="hero-subtitulo">
+        Descubra como o uso de energia limpa e o descarte correto de resíduos
+        estão transformando o campo em um lugar mais sustentável e lucrativo.
+      </p>
+      <div class="hero-botoes">
+        <a href="#quiz"  class="btn btn-principal">Fazer o Diagnóstico ▶</a>
+        <a href="#sobre" class="btn btn-secundario">Saiba Mais</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img
+        src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=700&q=80"
+        alt="Painéis solares em propriedade rural com campo verde ao fundo"
+      />
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="secao bg-clara" id="sobre">
+    <div class="container">
+      <h2 class="titulo-secao">Por que Energia e Resíduos?</h2>
+      <p class="sub-secao">Dois temas que definem o futuro do agronegócio brasileiro</p>
+      <div class="sobre-grid">
+        <div class="sobre-texto">
+          <p>O Brasil tem um dos maiores potenciais de energia solar e eólica do mundo. Ao mesmo tempo, o descarte incorreto de resíduos agrícolas ainda é um dos maiores problemas ambientais do campo.</p>
+          <p>Este projeto, criado para o <strong>Concurso Agrinho 2026</strong>, mostra como energia limpa e gestão de resíduos andam juntas na construção de um campo mais forte e sustentável.</p>
+          <p><em>"Agro forte, futuro sustentável."</em></p>
+        </div>
+        <div class="sobre-cards">
+          <div class="mini-card">
+            <span>☀️</span>
+            <strong>+700 mil</strong>
+            <p>propriedades rurais com energia solar no Brasil</p>
+          </div>
+          <div class="mini-card">
+            <span>♻️</span>
+            <strong>60%</strong>
+            <p>dos resíduos agrícolas podem virar adubo ou energia</p>
+          </div>
+          <div class="mini-card">
+            <span>💰</span>
+            <strong>40%</strong>
+            <p>de redução nos custos com energia ao usar solar</p>
+          </div>
+          <div class="mini-card">
+            <span>🌡️</span>
+            <strong>-30%</strong>
+            <p>de emissões de CO₂ com biogás no lugar do diesel</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ / DIAGNÓSTICO -->
+  <section class="secao bg-verde" id="quiz">
+    <div class="container">
+      <h2 class="titulo-secao branco">Diagnóstico de Energia e Resíduos</h2>
+      <p class="sub-secao branco">Responda 8 perguntas e descubra o nível da sua propriedade</p>
+
+      <!-- Caixa do quiz -->
+      <div class="quiz-box" id="quiz-box">
+        <div class="quiz-topo">
+          <span id="num-pergunta">Pergunta 1 de 8</span>
+          <div class="progresso-track">
+            <div class="progresso-fill" id="progresso-fill"></div>
+          </div>
+        </div>
+        <p class="quiz-texto" id="quiz-texto"></p>
+        <div class="quiz-opcoes" id="quiz-opcoes"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <div class="quiz-nav">
+          <button class="btn btn-principal" id="btn-avancar" style="display:none">Próxima →</button>
+        </div>
+      </div>
+
+      <!-- Resultado -->
+      <div class="quiz-resultado" id="quiz-resultado" style="display:none">
+        <div class="resultado-icone" id="resultado-icone"></div>
+        <h3 id="resultado-classe"></h3>
+        <p  id="resultado-msg"></p>
+        <div class="resultado-pontos">
+          <strong id="resultado-pts"></strong> pontos de 80
+        </div>
+        <ul class="resultado-dicas" id="resultado-dicas"></ul>
+        <button class="btn btn-secundario" id="btn-reiniciar">↺ Reiniciar</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DICAS -->
+  <section class="secao" id="dicas">
+    <div class="container">
+      <h2 class="titulo-secao">Dicas Práticas</h2>
+      <p class="sub-secao">O que você pode fazer hoje pela sustentabilidade</p>
+      <div class="dicas-grid">
+
+        <article class="dica-card">
+          <div class="dica-topo dica-solar">
+            <span>☀️</span>
+            <h3>Energia Solar</h3>
+          </div>
+          <ul>
+            <li>Instale painéis fotovoltaicos — se pagam em 4 a 7 anos</li>
+            <li>Use bombas solares para irrigação</li>
+            <li>Venda o excedente de energia para a rede elétrica</li>
+            <li>Consulte programas do governo para financiamento</li>
+          </ul>
+        </article>
+
+        <article class="dica-card">
+          <div class="dica-topo dica-biogas">
+            <span>🔋</span>
+            <h3>Biogás e Biofertilizante</h3>
+          </div>
+          <ul>
+            <li>Biodigestores transformam dejetos animais em energia</li>
+            <li>O biofertilizante produzido substitui adubos químicos</li>
+            <li>Pequenas propriedades também podem instalar</li>
+            <li>Reduz odores e melhora o ambiente da fazenda</li>
+          </ul>
+        </article>
+
+        <article class="dica-card">
+          <div class="dica-topo dica-residuos">
+            <span>♻️</span>
+            <h3>Resíduos Agrícolas</h3>
+          </div>
+          <ul>
+            <li>Devolva embalagens de agrotóxico nos postos certos</li>
+            <li>Faça compostagem dos resíduos orgânicos</li>
+            <li>Nunca queime resíduos — é crime ambiental</li>
+            <li>Pneus velhos têm descarte específico e gratuito</li>
+          </ul>
+        </article>
+
+        <article class="dica-card">
+          <div class="dica-topo dica-eolica">
+            <span>💨</span>
+            <h3>Energia Eólica</h3>
+          </div>
+          <ul>
+            <li>Regiões de vento constante têm grande potencial</li>
+            <li>Mini aerogeradores atendem pequenas propriedades</li>
+            <li>Combina bem com solar para geração contínua</li>
+            <li>Zero emissões e custo de manutenção muito baixo</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="secao bg-clara" id="galeria">
+    <div class="container">
+      <h2 class="titulo-secao">Galeria</h2>
+      <p class="sub-secao">Energia limpa e resíduos bem gerenciados em imagens</p>
+      <div class="galeria-grid">
+        <figure class="galeria-foto">
+          <img src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=600&q=80" alt="Painéis solares em fazenda" loading="lazy" />
+          <figcaption>Energia solar no campo</figcaption>
+        </figure>
+        <figure class="galeria-foto">
+          <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=600&q=80" alt="Irrigação por gotejamento" loading="lazy" />
+          <figcaption>Irrigação eficiente</figcaption>
+        </figure>
+        <figure class="galeria-foto">
+          <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&q=80" alt="Floresta preservada" loading="lazy" />
+          <figcaption>Natureza preservada</figcaption>
+        </figure>
+        <figure class="galeria-foto">
+          <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80" alt="Campo agrícola verde" loading="lazy" />
+          <figcaption>Campo sustentável</figcaption>
+        </figure>
+        <figure class="galeria-foto">
+          <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&q=80" alt="Colheita orgânica" loading="lazy" />
+          <figcaption>Colheita orgânica</figcaption>
+        </figure>
+        <figure class="galeria-foto">
+          <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80" alt="Agricultura moderna" loading="lazy" />
+          <figcaption>Tecnologia no campo</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTORES -->
+  <section class="secao" id="autores">
+    <div class="container">
+      <h2 class="titulo-secao">Sobre os Autores</h2>
+      <p class="sub-secao">Quem criou este projeto</p>
+      <!--
+        ⚠️ PERSONALIZE AQUI:
+        Troque pelas suas informações reais!
+      -->
+      <div class="autores-box">
+        <div class="autor-item"><span>👤</span><div><strong>Autora</strong><p>Seu Nome Aqui</p></div></div>
+        <div class="autor-item"><span>🏫</span><div><strong>Escola</strong><p>Nome da Escola</p></div></div>
+        <div class="autor-item"><span>📍</span><div><strong>Cidade</strong><p>Sua Cidade — PR</p></div></div>
+        <div class="autor-item"><span>👩‍🏫</span><div><strong>Orientador(a)</strong><p>Nome do Professor(a)</p></div></div>
+        <div class="autor-mensagem">
+          <!--
+            ⚠️ ESCREVA COM SUAS PALAVRAS:
+            Conte por que você escolheu esse tema!
+          -->
+          <h3>Nossa Mensagem</h3>
+          <p>"Escolhemos falar sobre energia e resíduos porque são problemas que vemos no dia a dia do campo. Com informação e atitude, o agro pode ser mais limpo, mais barato e mais sustentável."</p>
+          <p>— <em>Autoras, Agrinho 2026</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <div class="container">
+      <p>🌿 <strong>EcoAgro Verde</strong> — Concurso Agrinho 2026 · Subcategoria 3 · Ensino Médio</p>
+      <p><em>"Agro forte, futuro sustentável"</em></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
